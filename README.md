@@ -117,7 +117,7 @@ cd frontend
 npm install
 npm run dev
 ```
-*The frontend client will run on `http://localhost:5173`.*
+*The frontend client will run on`http://localhost:5173`.*
 
 ---
 
