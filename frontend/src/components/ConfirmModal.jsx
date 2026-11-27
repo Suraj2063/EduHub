@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { TrashIcon } from "./Icons";
 import "./ConfirmModal.css";
 
@@ -10,10 +10,39 @@ export default function ConfirmModal({
   cancelText = "Cancel",
   isDanger = true,
   isLoading = false,
+  requireText = "",
   onConfirm,
   onCancel,
 }) {
+  const [typedValue, setTypedValue] = useState("");
+
+  useEffect(() => {
+    if (isOpen) {
+      setTypedValue("");
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (!isOpen || isLoading) return;
+      if (e.key === "Escape") {
+        onCancel();
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isOpen, isLoading, onCancel]);
+
   if (!isOpen) return null;
+
+  const isConfirmed = !requireText || typedValue.trim() === requireText;
+
+  const handleInputKeyDown = (e) => {
+    if (e.key === "Enter" && isConfirmed && !isLoading) {
+      e.preventDefault();
+      onConfirm();
+    }
+  };
 
   return (
     <div className="confirm-modal-backdrop" onClick={onCancel}>
@@ -30,6 +59,24 @@ export default function ConfirmModal({
         <h3 className="confirm-modal-title">{title}</h3>
         <p className="confirm-modal-message">{message}</p>
 
+        {requireText && (
+          <div className="confirm-modal-input-wrap">
+            <label className="confirm-modal-input-label">
+              Type <span className="confirm-code-badge">{requireText}</span> to confirm:
+            </label>
+            <input
+              type="text"
+              className="confirm-modal-input"
+              value={typedValue}
+              onChange={(e) => setTypedValue(e.target.value)}
+              onKeyDown={handleInputKeyDown}
+              placeholder={`Type '${requireText}'`}
+              autoFocus
+              disabled={isLoading}
+            />
+          </div>
+        )}
+
         <div className="confirm-modal-actions">
           <button
             type="button"
@@ -43,7 +90,7 @@ export default function ConfirmModal({
             type="button"
             className={`confirm-btn-action ${isDanger ? "danger" : "primary"}`}
             onClick={onConfirm}
-            disabled={isLoading}
+            disabled={isLoading || !isConfirmed}
           >
             {isLoading ? "Deleting..." : confirmText}
           </button>
@@ -52,4 +99,3 @@ export default function ConfirmModal({
     </div>
   );
 }
-

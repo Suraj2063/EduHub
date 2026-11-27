@@ -123,3 +123,51 @@
   cursor: not-allowed;
 }
 
+
+.confirm-modal-input-wrap {
+  margin: -4px 0 24px;
+  text-align: left;
+}
+
+.confirm-modal-input-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #64748b;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.confirm-code-badge {
+  background: #fef2f2;
+  color: #ef4444;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid #fee2e2;
+  user-select: all;
+  letter-spacing: 0.5px;
+}
+
+.confirm-modal-input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1.5px solid #e2e8f0;
+  font-size: 0.95rem;
+  color: #0f172a;
+  outline: none;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  background: #ffffff;
+}
+
+.confirm-modal-input:focus {
+  border-color: #ef4444;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+.confirm-modal-input:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+}

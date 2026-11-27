@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import axios from "axios";
 import { toast } from "react-toastify";
 import { getToken, clearAuth, isLoggedIn, updateUser } from "../../utils/auth";
+import ConfirmModal from "../../components/ConfirmModal";
 import "../Resources/UploadResource.css";
 import "./Settings.css";
 
@@ -27,6 +28,7 @@ function Settings() {
   const [loadingProfile, setLoadingProfile] = useState(false);
   const [loadingPassword, setLoadingPassword] = useState(false);
   const [loadingDelete, setLoadingDelete] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
   const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   const fileInputRef = useRef(null);
@@ -267,14 +269,6 @@ function Settings() {
   };
 
   const handleDeleteAccount = async () => {
-    const confirmation = window.prompt(
-      "Type 'DELETE' to confirm permanent account deletion:"
-    );
-    if (confirmation !== "DELETE") {
-      if (confirmation !== null) toast.error("Account deletion cancelled");
-      return;
-    }
-
     setLoadingDelete(true);
     try {
       const response = await axios({
@@ -284,6 +278,7 @@ function Settings() {
       });
 
       if (response.data.success) {
+        setShowDeleteModal(false);
         clearAuth();
         window.dispatchEvent(new Event("authChange"));
         toast.success("Account deleted. We hope to see you back!");
@@ -617,7 +612,7 @@ function Settings() {
 
             <button
               id="settings-delete-account"
-              onClick={handleDeleteAccount}
+              onClick={() => setShowDeleteModal(true)}
               disabled={loadingDelete}
               className="btn-danger-confirm"
             >
@@ -626,6 +621,19 @@ function Settings() {
           </div>
         </div>
       </div>
+
+      {/* Delete Account Confirmation Modal */}
+      <ConfirmModal
+        isOpen={showDeleteModal}
+        title="Delete Account Permanently?"
+        message="Are you sure you want to delete your account? This action cannot be undone. All your uploaded notes, study data, and profile information will be permanently removed."
+        confirmText="Delete Account"
+        requireText="DELETE"
+        isDanger={true}
+        isLoading={loadingDelete}
+        onConfirm={handleDeleteAccount}
+        onCancel={() => setShowDeleteModal(false)}
+      />
     </div>
   );
 }
